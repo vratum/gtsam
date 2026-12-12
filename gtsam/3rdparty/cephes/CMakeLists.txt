@@ -91,6 +91,12 @@ set(CEPHES_SOURCES
 # Add library source files
 add_library(cephes-gtsam ${GTSAM_LIBRARY_TYPE} ${CEPHES_SOURCES})
 
+# Record Cephes' own math dependency (also needed for eager IFUNC relocation).
+# Depending on a consumer to bring libm in can crash the ELF loader with NOW.
+if(UNIX)
+  target_link_libraries(cephes-gtsam PRIVATE m)
+endif()
+
 # Add include directory (aka headers)
 target_include_directories(
   cephes-gtsam BEFORE PUBLIC $<INSTALL_INTERFACE:include/gtsam/3rdparty/cephes/>

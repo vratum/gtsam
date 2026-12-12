@@ -1,10 +1,9 @@
 # Build list of possible allocators
-set(possible_allocators "")
+set(possible_allocators BoostPool STL)
 if(GTSAM_USE_TBB)
     list(APPEND possible_allocators TBB)
     set(preferred_allocator TBB)
 else()
-    list(APPEND possible_allocators BoostPool STL)
     set(preferred_allocator STL)
 endif()
 if(GPERFTOOLS_FOUND)
